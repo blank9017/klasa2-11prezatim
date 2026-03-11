@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Romantizmi në Letërsinë Evropiane</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Poppins,sans-serif;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background: linear-gradient(180deg, #DBD0BD, #C9B09A);
+      color:#5e4d3d;
+      overflow-x:hidden;
+    }
+
+    .bg-shape{
+      position:fixed;
+      border-radius:50%;
+      filter:blur(70px);
+      opacity:.18;
+      z-index:-1;
+      animation:float 10s ease-in-out infinite alternate;
+    }
+
+    .shape1{
+      width:320px;
+      height:320px;
+      background:#a77d54;
+      top:-80px;
+      left:-80px;
+    }
+
+    .shape2{
+      width:280px;
+      height:280px;
+      background:#885a3a;
+      bottom:-100px;
+      right:-80px;
+      animation-delay:2s;
+    }
+
+    @keyframes float{
+      from{transform:translateY(0);}
+      to{transform:translateY(60px);}
+    }
+
+    nav{
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      padding:18px 8%;
+      background:linear-gradient(90deg,#a77d54,#885a3a,#84735e);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      color:white;
+      z-index:1000;
+      box-shadow:0 10px 30px rgba(0,0,0,.18);
+    }
+
+    .logo{
+      font-size:24px;
+      font-weight:700;
+      letter-spacing:.5px;
+    }
+
+    nav ul{
+      display:flex;
+      gap:22px;
+      list-style:none;
+      flex-wrap:wrap;
+    }
+
+    nav a{
+      text-decoration:none;
+      color:white;
+      font-weight:500;
+      transition:.3s;
+    }
+
+    nav a:hover{
+      opacity:.8;
+      transform:translateY(-2px);
+    }
+
+    section{
+      padding:120px 8% 80px;
+    }
+
+    .hero-wrap{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding-top:100px;
+    }
+
+    .hero{
+      width:100%;
+      text-align:center;
+      padding:70px 30px;
+      border-radius:28px;
+      background:rgba(255,255,255,.28);
+      backdrop-filter:blur(10px);
+      box-shadow:0 20px 50px rgba(0,0,0,.12);
+    }
+
+    .hero h1{
+      font-size:54px;
+      margin-bottom:18px;
+      color:#6a5039;
+    }
+
+    .hero p{
+      max-width:850px;
+      margin:0 auto;
+      line-height:1.8;
+      font-size:18px;
+    }
+
+    .section-title{
+      font-size:38px;
+      margin-bottom:28px;
+      color:#7a5434;
+    }
+
+    .section-subtitle{
+      margin-bottom:30px;
+      line-height:1.7;
+      max-width:900px;
+    }
+
+    .card{
+      background:rgba(255,255,255,.34);
+      backdrop-filter:blur(10px);
+      border-radius:22px;
+      padding:28px;
+      box-shadow:0 14px 30px rgba(0,0,0,.10);
+      margin-bottom:24px;
+      transition:.35s;
+    }
+
+    .card:hover{
+      transform:translateY(-8px);
+      box-shadow:0 18px 40px rgba(0,0,0,.14);
+    }
+
+    .card h3{
+      margin-bottom:12px;
+      color:#7a5434;
+    }
+
+    .card p{
+      line-height:1.8;
+    }
+
+    .grid-2{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:22px;
+    }
+
+    .grid-3{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+      gap:22px;
+    }
+
+    .timeline{
+      position:relative;
+      margin-top:10px;
+      padding-left:30px;
+      border-left:4px solid #a77d54;
+    }
+
+    .timeline-item{
+      position:relative;
+      margin-bottom:28px;
+      padding-left:16px;
+    }
+
+    .timeline-item::before{
+      content:"";
+      position:absolute;
+      left:-41px;
+      top:6px;
+      width:16px;
+      height:16px;
+      border-radius:50%;
+      background:#885a3a;
+      border:3px solid #dbcdb8;
+    }
+
+    .timeline-item h3{
+      margin-bottom:8px;
+      color:#7a5434;
+    }
+
+    .timeline-item p{
+      line-height:1.7;
+    }
+
+    .gallery{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:22px;
+    }
+
+    .gallery figure{
+      background:rgba(255,255,255,.28);
+      padding:14px;
+      border-radius:18px;
+      box-shadow:0 12px 25px rgba(0,0,0,.10);
+      transition:.3s;
+    }
+
+    .gallery figure:hover{
+      transform:translateY(-6px);
+    }
+
+    .gallery img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+      border-radius:12px;
+      cursor:pointer;
+      display:block;
+    }
+
+    .gallery figcaption{
+      text-align:center;
+      margin-top:10px;
+      font-size:14px;
+      color:#6b5847;
+    }
+
+    .note-box{
+      background:linear-gradient(135deg,#c9b09a,#885a3a,#84735e);
+      color:white;
+      text-align:center;
+      border-radius:24px;
+      padding:45px 25px;
+      box-shadow:0 18px 40px rgba(0,0,0,.16);
+    }
+
+    .note-box h2{
+      font-size:34px;
+      margin-bottom:16px;
+    }
+
+    .note-box p{
+      max-width:920px;
+      margin:0 auto;
+      line-height:1.8;
+    }
+
+    footer{
+      margin-top:50px;
+      text-align:center;
+      padding:28px;
+      background:linear-gradient(90deg,#a77d54,#885a3a,#84735e);
+      color:white;
+    }
+
+    .lightbox{
+      display:none;
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,.88);
+      z-index:3000;
+      justify-content:center;
+      align-items:center;
+      padding:20px;
+    }
+
+    .lightbox img{
+      max-width:90%;
+      max-height:85%;
+      border-radius:14px;
+      box-shadow:0 20px 50px rgba(0,0,0,.35);
+    }
+
+    .lightbox span{
+      position:absolute;
+      top:20px;
+      right:30px;
+      color:white;
+      font-size:42px;
+      cursor:pointer;
+      line-height:1;
+    }
+
+    .reveal{
+      opacity:0;
+      transform:translateY(30px);
+      transition:all .8s ease;
+    }
+
+    .reveal.active{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    @media(max-width:900px){
+      nav{
+        flex-direction:column;
+        gap:10px;
+      }
+
+      .hero h1{
+        font-size:38px;
+      }
+
+      .section-title{
+        font-size:30px;
+      }
+
+      .note-box h2{
+        font-size:28px;
+      }
+    }
+
+    @media(max-width:600px){
+      .hero{
+        padding:50px 20px;
+      }
+
+      .hero p{
+        font-size:16px;
+      }
+
+      nav ul{
+        justify-content:center;
+        gap:14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-shape shape1"></div>
+  <div class="bg-shape shape2"></div>
+
+  <nav>
+    <div class="logo">Romantizmi</div>
+    <ul>
+      <li><a href="#home">Kreu</a></li>
+      <li><a href="#movement">Lëvizja</a></li>
+      <li><a href="#authors">Autorët</a></li>
+      <li><a href="#works">Veprat</a></li>
+      <li><a href="#timeline">Kronologjia</a></li>
+      <li><a href="#gallery">Galeria</a></li>
+      <li><a href="#notes">Shënime</a></li>
+    </ul>
+  </nav>
+
+  <section id="home" class="hero-wrap">
+    <div class="hero reveal">
+      <h1>Romantizmi në Letërsinë Evropiane</h1>
+      <p>
+        Romantizmi ishte një lëvizje letrare, artistike dhe filozofike që u zhvillua në Evropë
+        në fund të shekullit të 18-të dhe në gjysmën e parë të shekullit të 19-të. Ajo vendosi emocionin,
+        imagjinatën, individualitetin dhe lirinë në qendër të shprehjes artistike, duke reaguar
+        kundër racionalizmit dhe rregullave të rrepta të klasicizmit.
+      </p>
+    </div>
+  </section>
+
+  <section id="movement">
+    <h2 class="section-title reveal">Rreth Lëvizjes</h2>
+    <p class="section-subtitle reveal">
+      Shkrimtarët romantikë e shihnin letërsinë si një mënyrë për të shprehur emocionet më të thella të shpirtit njerëzor.
+      Natyra, ëndrrat, misteri, dhimbja, liria personale, historia dhe rebelimi kundër kufijve shoqërorë
+      u bënë ide qendrore të lëvizjes.
+    </p>
+
+    <div class="grid-2">
+      <div class="card reveal">
+        <h3>Filozofia e Romantizmit</h3>
+        <p>
+          Filozofia romantike theksonte ndjenjat, intuitën, përvojën e brendshme dhe botën shpirtërore.
+          Sipas mendimtarëve romantikë, qeniet njerëzore nuk mund të kuptohen vetëm përmes arsyes, por edhe
+          përmes emocionit dhe imagjinatës. Natyra shihej si pasqyrim i shpirtit dhe burim frymëzimi.
+        </p>
+      </div>
+
+      <div class="card reveal">
+        <h3>Karakteristikat Kryesore</h3>
+        <p>
+          Romantizmi u përqendrua te subjektiviteti, liria individuale, intensiteti emocional, admirimi për natyrën,
+          interesi për historinë dhe Mesjetën, si dhe refuzimi i rregullave të ngurta artistike. Ai e transformoi
+          letërsinë evropiane duke e bërë ndjenjën personale më të rëndësishme se përmbajtja formale.
+        </p>
+      </div>
+
+      <div class="card reveal">
+        <h3>Temat Kryesore</h3>
+        <p>
+          Temat madhore romantike përfshijnë dashurinë dhe tragjedinë, imagjinatën, melankolinë, rebelimin, bukurinë dhe sublimen,
+          vetminë, heroin në konflikt me shoqërinë, fatin dhe kërkimin e kuptimit të jetës.
+        </p>
+      </div>
+
+      <div class="card reveal">
+        <h3>Natyra dhe Emocioni</h3>
+        <p>
+          Në letërsinë romantike, natyra nuk është vetëm peizazh. Ajo pasqyron emocionet njerëzore, luftën shpirtërore
+          dhe lirinë e brendshme. Malet, stuhitë, pyjet dhe peizazhet e largëta shpesh simbolizojnë përvoja
+          të fuqishme emocionale dhe morale.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="authors">
+    <h2 class="section-title reveal">Autorë të Rëndësishëm Romantikë</h2>
+    <div class="grid-3">
+      <div class="card reveal">
+        <h3>Johann Wolfgang von Gëte</h3>
+        <p>
+          Goethe ishte një nga shkrimtarët më të mëdhenj gjermanë dhe një figurë madhore në letërsinë evropiane.
+          Vepra e tij e famshme <strong>Faust</strong> trajton dijen, dëshirën, ambicien, moralin dhe kërkimin
+          njerëzor për kuptim.
+        </p>
+      </div>
+
+      <div class="card reveal">
+        <h3>Viktor Hygo</h3>
+        <p>
+          Victor Hugo ishte një nga autorët më të rëndësishëm të romantizmit francez. Në
+          <strong>Katedralja e Parisit</strong>, ai ndërthur historinë, tragjedinë, simbolizmin dhe kritikën sociale
+          përmes personazheve si Kuazimodo, Esmeralda dhe Klod Frollo.
+        </p>
+      </div>
+
+      <div class="card reveal">
+        <h3>Lord Bajron</h3>
+        <p>
+          Bajroni ishte një nga poetët romantikë anglezë më të famshëm. Vepra e tij
+          <strong>Pelegrinazhi i Çajld Haroldit</strong> paraqet heroin romantik si të ndjeshëm, rebel,
+          të vetmuar dhe të zhgënjyer nga shoqëria.
+        </p>
+      </div>
+
+      <div class="card reveal">
+        <h3>William Wordsworth</h3>
+        <p>
+          Wordsworth njihet për lidhjen e tij të thellë me natyrën dhe emocionin e thjeshtë njerëzor.
+          Poezia e tij ndihmoi në përcaktimin e romantizmit anglez dhe tregoi se si bukuria natyrore mund të formësojë
+          jetën morale dhe shpirtërore.
+        </p>
+      </div>
+
+      <div class="card reveal">
+        <h3>Xhiakomo Leopardi</h3>
+        <p>
+          Leopardi ishte një poet dhe filozof italian. Veprat e tij pasqyrojnë melankolinë, reflektimin,
+          pesimizmin filozofik dhe luftën e qenieve njerëzore kundër vuajtjes dhe izolimit.
+        </p>
+      </div>
+
+      <div class="card reveal">
+        <h3>Heroi Romantik</h3>
+        <p>
+          Një hero romantik është shpesh i izoluar, emocional, rebel dhe i keqkuptuar. Kjo figurë
+          shfaqet fuqishëm te Haroldi i Bajronit, Kuazimodo i Hugoit dhe në shumë vepra të tjera të periudhës.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="works">
+    <h2 class="section-title reveal">Vepra dhe Ide të Rëndësishme</h2>
+    <div class="grid-2">
+      <div class="card reveal">
+        <h3>Faust</h3>
+        <p>
+          <strong>Fausti</strong> i Goethes tregon historinë e një dijetari që bën një pakt me Mefistofelin
+          në kërkim të dijes dhe përvojës së pakufizuar. Vepra trajton kufijtë e dijes,
+          kompromisin moral, tundimin, tragjedinë dhe dëshirën e vazhdueshme njerëzore për diçka më të madhe.
+        </p>
+      </div>
+
+      <div class="card reveal">
+        <h3>Katedralja e Parisit</h3>
+        <p>
+          Romani i Victor Hugoit është njëkohësisht historik dhe gotik. Vetë katedralja bëhet simbol i historisë,
+          besimit, mbrojtjes, misterit dhe kujtesës kulturore. Temat përfshijnë margjinalizimin, bukurinë dhe shëmtinë,
+          fatalitetin, pushtetin, korrupsionin, fenë dhe padrejtësinë shoqërore.
+        </p>
+      </div>
+
+      <div class="card reveal">
+        <h3>Shtegtimet e Çajld Haroldit</h3>
+        <p>
+          Poema e Bajronit ndërthur shprehjen lirike me reflektimin mbi politikën, historinë, lirinë dhe natyrën.
+          Udhëtimi i Haroldit është njëkohësisht fizik dhe shpirtëror, duke e bërë atë simbol të introspeksionit romantik,
+          zhgënjimit dhe dëshirës për liri.
+        </p>
+      </div>
+
+      <div class="card reveal">
+        <h3>Simbolizmi Romantik</h3>
+        <p>
+          Letërsia romantike përdor simbole për të thelluar kuptimin. Në romanin e Hugoit, katedralja, kambanat,
+          zjarri, maskat dhe pamja e jashtme mbartin të gjitha forcë simbolike. Te Goethe dhe Bajroni, udhëtimet,
+          tundimi, natyra dhe peizazhet historike bëhen gjithashtu simbole të konfliktit të brendshëm.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="timeline">
+    <h2 class="section-title reveal">Kronologjia e Romantizmit</h2>
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <h3>Fundi i Shekullit të 18-të</h3>
+        <p>
+          Romantizmi fillon në Evropë si një reagim kundër racionalizmit të Iluminizmit dhe rregullave të ngurta të klasicizmit.
+        </p>
+      </div>
+
+      <div class="timeline-item reveal">
+        <h3>Vitet 1770–1790</h3>
+        <p>
+          Idetë e hershme romantike forcohen, sidomos në Gjermani dhe Angli, me një përqendrim në rritje te emocioni,
+          individualiteti dhe liria artistike.
+        </p>
+      </div>
+
+      <div class="timeline-item reveal">
+        <h3>Fillimi i Shekullit të 19-të</h3>
+        <p>
+          Romantizmi përhapet nëpër Evropë dhe bëhet një lëvizje madhore në letërsi, pikturë, muzikë dhe filozofi.
+        </p>
+      </div>
+
+      <div class="timeline-item reveal">
+        <h3>1820–1850</h3>
+        <p>
+          Shkrimtarë si Goethe, Bajroni, Victor Hugo, Wordsworth dhe Leopardi lënë një gjurmë të fuqishme në kulturën evropiane.
+        </p>
+      </div>
+
+      <div class="timeline-item reveal">
+        <h3>Ndikimi Afatgjatë</h3>
+        <p>
+          Romantizmi vazhdon të ndikojë në letërsinë moderne përmes vlerësimit të emocionit, imagjinatës,
+          individualitetit dhe përvojës së brendshme.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <h2 class="section-title reveal">Galeria</h2>
+    <div class="gallery">
+      <figure class="reveal">
+        <img src="rom1.jpeg" alt="Imazhi 1 i romantizmit">
+        <figcaption></figcaption>
+      </figure>
+
+      <figure class="reveal">
+        <img src="rom2.jpeg" alt="Imazhi 2 i romantizmit">
+        <figcaption></figcaption>
+      </figure>
+
+      <figure class="reveal">
+        <img src="rom3.jpeg" alt="Imazhi 3 i romantizmit">
+        <figcaption></figcaption>
+      </figure>
+
+      <figure class="reveal">
+        <img src="rom4.jpeg" alt="Imazhi 4 i romantizmit">
+        <figcaption></figcaption>
+      </figure>
+
+      <figure class="reveal">
+        <img src="rom5.jpeg" alt="Imazhi 5 i romantizmit">
+        <figcaption></figcaption>
+      </figure>
+
+      <figure class="reveal">
+        <img src="rom6.jpeg" alt="Imazhi 6 i romantizmit">
+        <figcaption></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="notes">
+    <div class="note-box reveal">
+      <h2>Shënime Shtesë</h2>
+      <p>
+        Romantizmi nuk ishte vetëm një stil letrar, por edhe një mënyrë e re për të kuptuar botën.
+        Ai vlerësonte shpirtin njerëzor, ndjenjën e thellë, imagjinatën, historinë dhe misterin e ekzistencës.
+        Përmes autorëve si Gëte, Bajroni dhe Hygo, romantizmi ndryshoi letërsinë evropiane dhe la
+        një ndikim të qëndrueshëm në art dhe kulturë.
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    <p>Projekti i Romantizmit © 2026</p>
+  </footer>
+
+  <div class="lightbox" id="lightbox">
+    <span id="closeLightbox">&times;</span>
+    <img id="lightbox-img" src="" alt="Imazhi i zmadhuar">
+  </div>
+
+  <script>
+    const reveals = document.querySelectorAll(".reveal");
+
+    function revealOnScroll() {
+      reveals.forEach(el => {
+        const top = el.getBoundingClientRect().top;
+        const windowHeight = window.innerHeight;
+        if (top < windowHeight - 80) {
+          el.classList.add("active");
+        }
+      });
+    }
+
+    window.addEventListener("scroll", revealOnScroll);
+    window.addEventListener("load", revealOnScroll);
+
+    const galleryImages = document.querySelectorAll(".gallery img");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    const closeLightbox = document.getElementById("closeLightbox");
+
+    galleryImages.forEach(img => {
+      img.addEventListener("click", () => {
+        lightbox.style.display = "flex";
+        lightboxImg.src = img.src;
+      });
+    });
+
+    closeLightbox.addEventListener("click", () => {
+      lightbox.style.display = "none";
+    });
+
+    lightbox.addEventListener("click", (e) => {
+      if (e.target !== lightboxImg) {
+        lightbox.style.display = "none";
+      }
+    });
+  </script>
+
+</body>
+</html>
